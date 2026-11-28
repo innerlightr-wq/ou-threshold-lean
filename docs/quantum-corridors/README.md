@@ -24,6 +24,9 @@ The three write-ups:
   made anisotropic.
 * [MAGIC-SCHEDULING.md](MAGIC-SCHEDULING.md) — a short provenance note on an earlier pilot, which
   is where the number `4/7` came from.
+* [CONJUGACY-SPIN.md](CONJUGACY-SPIN.md) — a later pilot that drove two spins with a Sturmian word
+  through the 3x+1 conjugacy: one exact prediction confirmed, nothing beyond it surviving the
+  held-out controls, and the attribution audit that corrected it.
 * [SOURCES.md](SOURCES.md) — what the literature already establishes, with the conventions
   converted.
 
