@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+predictions.json
+predictions.md
+measured_words.json
+spin_results.json
+ntlib_tests.out

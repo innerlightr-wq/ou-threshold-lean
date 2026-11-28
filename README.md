@@ -690,6 +690,26 @@ Ornstein–Uhlenbeck Systems.* Zenodo. DOI: [10.5281/zenodo.22866116](https://do
 
 ---
 
+## Quantum Corridor Explorations (exploratory companion)
+
+A small set of exploratory studies that ask the question this repository answers — *when do two
+responses of one system begin to differ?* — of two quantum systems, using the OU threshold theorem
+above as the control. **Not formalized in Lean, and not an extension of the OU theorem.** The same
+question gave three different kinds of answer: exact algebraic thresholds in the OU model, a smooth
+maximum with no edges in a transverse-field Ising chain, and a genuine interval with two
+independently defined edges in a thermal spin-½ dimer (entangled, but no two-setting CHSH
+violation, for `1/ln(5+4√2) ≤ T/J < 1/ln 3`). The dimer interval is a reproduction of established
+physics; the studies establish no universal threshold and no quantum extension of the Lean result.
+
+- **Write-up**: [`docs/quantum-corridors/`](docs/quantum-corridors/) — start at the
+  [overview table](docs/quantum-corridors/README.md), and see
+  [`SOURCES.md`](docs/quantum-corridors/SOURCES.md) for what the literature already establishes.
+- **Verification**: [`verification/quantum-corridors/`](verification/quantum-corridors/) —
+  `./run_quick.sh` (about 15 s, 85 checks) or `./run_full.sh`. Requires numpy, scipy, sympy and
+  mpmath, unlike the standard-library-only verifiers elsewhere in this repository.
+
+---
+
 ## Repository Structure
 
 ```text

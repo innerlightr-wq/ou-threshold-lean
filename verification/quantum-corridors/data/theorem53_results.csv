@@ -1,0 +1,7 @@
+n,parity,side,slope,q_n,q_next,L_predicted,L_observed,v2_phi_difference,first_mismatching_pulse_predicted,first_mismatching_pulse_observed,first_state_separation_pulse,jump_half_trace_norm,max_distance_next_100,mismatching_letters_in_next_100,L_over_q_n,role,control_00_max_distance
+3,odd,above,2/3,3,8,10,10,10,11,11,11,0.439175,0.87895,49,3.3333,primary,7.771561172376096e-16
+5,odd,above,12/19,19,65,83,83,83,84,84,84,0.443097,0.468944,14,4.3684,primary,1.3322676295501878e-15
+7,odd,above,53/84,84,485,568,568,568,569,569,569,0.449023,0.606747,4,6.7619,held out,5.551115123125783e-16
+4,even,below,5/8,8,19,7,7,7,8,8,8,0.448575,0.91991,63,0.875,primary,6.106226635438361e-16
+6,even,below,41/65,65,84,64,64,64,65,65,65,0.314152,0.553968,6,0.9846,primary,2.220446049250313e-16
+8,even,below,306/485,485,1054,484,484,484,485,485,485,0.323056,0.323056,2,0.9979,held out,1.1102230246251565e-16
