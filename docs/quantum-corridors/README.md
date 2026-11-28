@@ -24,9 +24,12 @@ The three write-ups:
   made anisotropic.
 * [MAGIC-SCHEDULING.md](MAGIC-SCHEDULING.md) — a short provenance note on an earlier pilot, which
   is where the number `4/7` came from.
-* [CONJUGACY-SPIN.md](CONJUGACY-SPIN.md) — a later pilot that drove two spins with a Sturmian word
-  through the 3x+1 conjugacy: one exact prediction confirmed, nothing beyond it surviving the
-  held-out controls, and the attribution audit that corrected it.
+* [CONJUGACY-SPIN.md](CONJUGACY-SPIN.md) — two later pilots that drove two spins with a Sturmian
+  word through the 3x+1 conjugacy. Pilot 1, the own-prefix overlap: one exact prediction confirmed,
+  nothing beyond it surviving the held-out controls, and the attribution audit that corrected it.
+  Pilot 2, the two-parity depth law as a **timing benchmark**: six agreement lengths predicted from
+  a continued fraction before any pulse sequence existed, all six confirmed — including two held-out
+  levels — and a control preparation on which the same differing pulses change nothing at all.
 * [SOURCES.md](SOURCES.md) — what the literature already establishes, with the conventions
   converted.
 
@@ -35,6 +38,11 @@ Original, unedited records of what was fixed before each test:
 * [records/ising-PREREGISTRATION.md](records/ising-PREREGISTRATION.md)
 * [records/ising-PREDICTION-before-N12.md](records/ising-PREDICTION-before-N12.md)
 * [records/dimer-PLAN.md](records/dimer-PLAN.md)
+* [records/theorem53-PREDICTIONS-frozen.md](records/theorem53-PREDICTIONS-frozen.md) — the frozen
+  prediction table of pilot 2, sha256 `83b887ce7aad88f3bf7842eebdb7bcb2bb5354077c69bfb72357431b43f84568`,
+  diffed by its runner on every execution
+* [records/theorem53-DESIGN.md](records/theorem53-DESIGN.md) — pilot 2's design and tolerances,
+  frozen before execution, with the one mechanical correction it needed
 
 Runnable checks and compact data: [`verification/quantum-corridors/`](../../verification/quantum-corridors/).
 
@@ -48,6 +56,8 @@ Runnable checks and compact data: [`verification/quantum-corridors/`](../../veri
   corner maximum of the edge ratio are **observations derived from those known formulas**. They
   were not found in the sources cited here, but no systematic priority search was done, so
   **priority remains open**.
+* The conjugacy pilots are **arithmetic timing benchmarks**. They supply no quantum corridor and
+  no Collatz divergence result, and the arithmetic they test is a proved theorem, not a new one.
 * These studies establish **no universal 56% threshold** and **no quantum extension of the OU
   theorem**. The number `0.56` was tested and failed; the fitted Thales-Beat endpoint `√e` is
   historical context, not a result.
