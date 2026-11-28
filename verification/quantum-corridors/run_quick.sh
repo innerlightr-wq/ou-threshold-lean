@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Quick check for docs/quantum-corridors/.  Regenerates every headline number from
 # archived data and from closed forms; nothing expensive is recomputed.
-# Runtime: about 20 s.  Requires numpy, scipy, sympy, mpmath.
+# Runtime: about 15 s.  Requires numpy, scipy, sympy, mpmath.
 set -u
 cd "$(dirname "$0")"
 total=0; pass=0

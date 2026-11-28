@@ -6,7 +6,7 @@ is compared against the independent numerical route (dimer_solver.py: matrix
 exponential for the Gibbs state, direct diagonalisation for the partial
 transpose, numerical maximisation over Bloch directions for CHSH).
 
-Runtime: about 20 s, dominated by the CHSH optimisation at the two Delta values.
+Runtime: about 11 s, dominated by the CHSH optimisation at the two Delta values.
 """
 import numpy as np
 import dimer_edges as ea

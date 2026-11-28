@@ -4,9 +4,9 @@ Companion to [`docs/quantum-corridors/`](../../docs/quantum-corridors/). Explora
 it is **not** part of the Lean development and nothing here is machine-checked by Lean.
 
 ```bash
-./run_quick.sh              # about 20 s;  ends with "QUICK CHECK: 85 / 85 checks passed"
-./run_full.sh               # the quick check + the anisotropy sweeps, about 2 min
-./run_full.sh --with-ising  # also regenerates the Ising curves from scratch, about 10 min
+./run_quick.sh              # about 15 s;  ends with "QUICK CHECK: 85 / 85 checks passed"
+./run_full.sh               # the quick check + the anisotropy sweeps, about 1 min
+./run_full.sh --with-ising  # also regenerates the Ising curves from scratch, about 9 min
 ```
 
 **Dependencies.** `numpy`, `scipy`, `sympy`, `mpmath`. This differs from

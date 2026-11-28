@@ -705,7 +705,7 @@ physics; the studies establish no universal threshold and no quantum extension o
   [overview table](docs/quantum-corridors/README.md), and see
   [`SOURCES.md`](docs/quantum-corridors/SOURCES.md) for what the literature already establishes.
 - **Verification**: [`verification/quantum-corridors/`](verification/quantum-corridors/) —
-  `./run_quick.sh` (about 20 s, 85 checks) or `./run_full.sh`. Requires numpy, scipy, sympy and
+  `./run_quick.sh` (about 15 s, 85 checks) or `./run_full.sh`. Requires numpy, scipy, sympy and
   mpmath, unlike the standard-library-only verifiers elsewhere in this repository.
 
 ---

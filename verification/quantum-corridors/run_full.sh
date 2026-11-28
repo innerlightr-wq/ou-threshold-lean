@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Full reproduction for docs/quantum-corridors/.
 #
-#   stage 1  the quick check                                      ~20 s
-#   stage 2  the anisotropy sweeps and the measurement-axis switch ~2 min
+#   stage 1  the quick check                                      ~15 s
+#   stage 2  the anisotropy sweeps and the measurement-axis switch ~45 s
 #   stage 3  REGENERATE the Ising curves from scratch              ~8 min
 #
 # Stage 3 overwrites data/ising_curves_N{6,8,10,12}.csv by re-running exact
