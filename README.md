@@ -20,6 +20,7 @@ It also machine-checks, at the same level of exact real algebra, the paper's sec
 
 ---
 
+
 ## Central Result
 
 For $begin:math:text$r \\ge 1$end:math:text$,
@@ -622,6 +623,40 @@ windows become impossible. Machine-checked as `witness_rho_gt_costFloor3` and
 
 
 ---
+
+## Spectral corridor and noise alignment (December 2026)
+
+`docs/spectral-corridor/` adds two independent pieces, deliberately kept apart.
+
+**Geometry (no OU content).** For the five-distance Thales configuration
+`d(A,B)=L`, `d(A,M)=aL`, `d(M,B)=bL`, `d(A,P)=L√a`, `d(B,P)=L√b`, the heights attainable by
+the simultaneous binary-wire prices of a tensor spectral point are exactly
+`L·max{√a−a, √b−b} ≤ h ≤ L√(ab)`, over every field; in the coordinates `B = 4ab` and
+`D̂ = 1 − h²/(L²ab)` the admissible region is exactly `0 ≤ D̂ ≤ U(B)` with
+`U(B) = 2√m/(1+√m)`, `m = min(a,b)`. Necessity is the reverse triangle inequality plus the
+CAT(0) comparison; attainment is an interpolation realized by log-star-convexity for graph
+tensors (Vrana–Zuiddam, arXiv:2611.34664v1, Thm. 4.12). This is an **assembly of existing
+machinery**, not a priority claim, and it is **not** an OU law.
+
+**Ornstein–Uhlenbeck.** The geometric coordinates cannot predict the OU response, and the
+obstruction is exact: at `r = 9`, `κ = 1`, holding the damping spectrum `{1,3}` and the noise
+spectrum `{1,81}` fixed and rotating only the noise orientation, the covariance determinant
+ratio moves from `1/3` to `481/243`. What does control it is the alignment
+`q = sin²(2θ)`: improvement at coupling `κ` is `B_κ(1−B_n)q > 2B_n²`, and improvement at some
+coupling is `(1−B_n)q > 2B_n²`, with `B_n = 4r/(1+r)²`, `B_κ = 4κ/(1+κ)²`. **The repository's
+`r > 3+2√2` is exactly the slice `q = 1`**, so this is a strict generalization
+(`OUCorridor/Alignment.lean`). Separately, the three-node centre-noise onset cubic factors,
+`27κ³+36κ²−8 = (3κ+2)(9κ²+6κ−4)`, giving the closed forms `κ_* = (√5−1)/3`,
+`F_* = 33+15√5` and `r_* = (√(37+15√5)+√(33+15√5))/2` with an exact global-minimum
+certificate (`OUCorridor/ThreeNodeCentre.lean`), in place of the numerical root recorded in
+`docs/normalized-lyapunov/DERIVATION.md` §5.
+
+No physical coupling law, EFE connection, smooth curvature or golden-ratio mechanism is
+claimed; see `docs/spectral-corridor/CLAIMS.md` for the full ledger and
+`docs/spectral-corridor/SOURCES.md` for attribution.
+
+Reproduce with `bash verification/spectral-corridor/run_all.sh` (716 exact checks).
+
 
 ## Scope of the Formalization
 

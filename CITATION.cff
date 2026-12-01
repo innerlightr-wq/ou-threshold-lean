@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "ou-threshold-lean: Ornstein-Uhlenbeck covariance thresholds, formalized in Lean 4"
+abstract: >-
+  Lean 4 formalization and exact-arithmetic verification of covariance-expansion thresholds
+  for Ornstein-Uhlenbeck processes with coupled damping, including the two-mode volume
+  threshold r > 3 + 2*sqrt(2), the residual threshold r > 2 + sqrt(3), the normalized
+  Lyapunov (Schur multiplier) theory of the covariance response, a noise-alignment
+  generalization of the two-mode threshold to arbitrary noise orientation, and closed forms
+  for the three-node centre-noise onset. Includes a geometry-only note on an exact corridor
+  for Thales configurations in tensor spectral geometry.
+type: software
+authors:
+  - family-names: "De Jesús"
+    given-names: "Elias"
+    email: dejesuselias10@gmail.com
+    orcid: "https://orcid.org/0009-0007-0190-9143"
+repository-code: "https://github.com/innerlightr-wq/ou-threshold-lean"
+license: Apache-2.0
+keywords:
+  - Ornstein-Uhlenbeck
+  - Lyapunov equation
+  - Schur multiplier
+  - Lean 4
+  - formal verification
+  - asymptotic spectrum of tensors
