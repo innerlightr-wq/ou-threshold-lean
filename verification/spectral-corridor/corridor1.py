@@ -1,8 +1,9 @@
-"""Section 1: the exact spectral corridor, in exact rational arithmetic.
+"""Section 1: rational checks of the spectral corridor and a labelled float sanity check.
 
 Parametrise the partition by a Pythagorean triple (m,n,c), m^2+n^2=c^2, so that
 a = (m/c)^2, b = (n/c)^2 satisfy a+b=1 with sqrt(a)=m/c and sqrt(b)=n/c RATIONAL.
-Every quantity in the corridor construction is then exactly rational.
+The squared-height and normalization checks below then use exact rational arithmetic.
+The balanced-partition sanity check uses floating point and is labelled APPROX.
 """
 from fractions import Fraction as Fr
 
@@ -10,6 +11,9 @@ CHECKS = []
 def ok(cond, label):
     print(("PASS  " if cond else "FAIL  ") + label)
     CHECKS.append(bool(cond)); assert cond, label
+
+def approx(cond, label):
+    ok(cond, "APPROX: " + label)
 
 TRIPLES = [(3,4,5),(4,3,5),(5,12,13),(12,5,13),(8,15,17),(7,24,25),(20,21,29),(9,40,41)]
 
@@ -37,7 +41,7 @@ for (m,n,c) in TRIPLES:
     ok(max(u,v)<=ra*rb, f"corridor nonempty: max(u,v) <= sqrt(ab)  ({m},{n},{c})")
 # B = 1 case: a=b=1/2 is not Pythagorean-rational, so check U(1) = 2 sqrt2 - 2 in floats
 import math
-ok(abs(2*math.sqrt(0.5)/(1+math.sqrt(0.5)) - (2*math.sqrt(2)-2))<1e-15,
+approx(abs(2*math.sqrt(0.5)/(1+math.sqrt(0.5)) - (2*math.sqrt(2)-2))<1e-15,
    "U(1) = 2 sqrt2 - 2 at the balanced partition")
 
 print()

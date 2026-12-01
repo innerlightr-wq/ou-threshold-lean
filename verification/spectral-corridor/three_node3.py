@@ -1,4 +1,4 @@
-"""Section 3: the three-node centre-noise onset in closed form, exactly in Q(sqrt5).
+"""Section 3: exact Q(sqrt5) identities and labelled floating-point sanity checks.
 
 The repository (DERIVATION.md section 5, review8.py, README) records the onset cost
     F(kappa) = 8/kappa + 30 + 36 kappa + 27 kappa^2/2
@@ -12,6 +12,9 @@ import math
 CHECKS=[]
 def ok(c,l):
     print(("PASS  " if c else "FAIL  ")+l); CHECKS.append(bool(c)); assert c,l
+
+def approx(c,l):
+    ok(c, "APPROX: " + l)
 
 class S5:
     """Exact arithmetic in Q(sqrt5): p + q sqrt5."""
@@ -56,8 +59,8 @@ print("C3.2  so the minimizer is the positive root of a QUADRATIC, in closed for
 ks=(r5-1)/3
 ok(9*ks*ks+6*ks-4==S5(0), "kappa_* = (sqrt5-1)/3 solves 9k^2+6k-4 = 0")
 ok(27*ks**3+36*ks*ks-8==S5(0), "kappa_* solves the cubic 27k^3+36k^2-8 = 0")
-ok(ks.val()>0, "kappa_* > 0")
-ok(abs(ks.val()-0.4120226592)<1e-9, "kappa_* agrees with the repository's 0.4120226592...")
+approx(ks.val()>0, "kappa_* > 0")
+approx(abs(ks.val()-0.4120226592)<1e-9, "kappa_* agrees with the repository's 0.4120226592...")
 ok(ks.inv()==(9*ks+6)/4, "1/kappa_* = (9 kappa_*+6)/4  (from kappa(9kappa+6)=4)")
 
 print()
@@ -66,7 +69,7 @@ F=lambda k: 8/k + 30 + 36*k + Fr(27,2)*k*k
 Fs=33+15*r5
 ok(F(ks)==45*ks+48, "F(kappa_*) = 45 kappa_* + 48  (reduction mod the quadratic)")
 ok(F(ks)==Fs, "F(kappa_*) = 33 + 15 sqrt5 EXACTLY")
-ok(abs(Fs.val()-66.5410196625)<1e-9, "agrees with the repository's numeric 66.5410196625")
+approx(abs(Fs.val()-66.5410196625)<1e-9, "agrees with the repository's numeric 66.5410196625")
 
 print()
 print("C3.4  the exact GLOBAL minimum certificate")
@@ -83,20 +86,27 @@ ok(all((a-b)==S5(0) for a,b in zip(L,R)),
    "2k(F(k)-F_*) = (k-kappa_*)^2 (27k+54+18 sqrt5) identically")
 ok((54+18*r5)==18*(3+r5), "the cleared numerator 54+18 sqrt5 is 18(3+sqrt5)")
 ok(9*(3+r5)==27*ks+36, "9(3+sqrt5) = 27 kappa_* + 36, so the bracket is surd-free")
-ok((Fr(27,2)+9*(3+r5)/Fr(2)).val()>0 and True, "the bracket is 27/2 + 9(3+sqrt5)/k")
+approx((Fr(27,2)+9*(3+r5)/Fr(2)).val()>0 and True, "the bracket is positive at k=2")
 for k in (Fr(1,1000),Fr(1,10),Fr(1,2),Fr(1),Fr(10),Fr(1000)):
     br=Fr(27,2)+ (27*ks+36)/k
-    ok(br.val()>0, f"the bracket is strictly positive at k={k}")
+    approx(br.val()>0, f"the bracket is strictly positive at k={k}")
 for k in (Fr(1,100),Fr(1,5),Fr(1),Fr(3),Fr(50)):
-    ok((F(k)-Fs).val()>0, f"F(k) > F_* strictly at k={k} (global minimum)")
+    approx((F(k)-Fs).val()>0, f"F(k) > F_* strictly at k={k}")
 
 print()
 print("C3.5  the critical noise ratio, in closed form")
 rs=(math.sqrt(37+15*math.sqrt(5))+math.sqrt(33+15*math.sqrt(5)))/2
-ok(abs((rs-1/rs)**2-Fs.val())<1e-10, "r_* = [sqrt(37+15sqrt5)+sqrt(33+15sqrt5)]/2 solves (r-1/r)^2 = F_*")
-ok(8.278000767 < rs < 8.278100768, "r_* lies inside the repository's CERTIFIED bracket")
-ok(abs(rs-8.2780690232)<1e-9, "r_* agrees with the repository's numeric 8.2780690232")
-ok(abs((Fs+2).val()-(rs*rs+1/(rs*rs)))<1e-9,
+approx(abs((rs-1/rs)**2-Fs.val())<1e-10, "r_* = [sqrt(37+15sqrt5)+sqrt(33+15sqrt5)]/2 solves (r-1/r)^2 = F_*")
+# On r>1, (r-1/r)^2 increases strictly. Compare the rational endpoints' costs
+# with 33+15sqrt5 exactly: after subtracting 33, both sides are positive,
+# so squaring compares them with (15sqrt5)^2 = 1125 without float rounding.
+rlo, rhi = Fr("8.278000767"), Fr("8.278100768")
+lo_delta, hi_delta = (rlo-1/rlo)**2-33, (rhi-1/rhi)**2-33
+ok(1 < rlo < rhi and 0 < lo_delta and 0 < hi_delta
+   and lo_delta**2 < 1125 < hi_delta**2,
+   "r_* lies inside the repository's bracket (exact endpoint anisotropy comparison)")
+approx(abs(rs-8.2780690232)<1e-9, "r_* agrees with the repository's numeric 8.2780690232")
+approx(abs((Fs+2).val()-(rs*rs+1/(rs*rs)))<1e-9,
    "r_*^2 + 1/r_*^2 = F_* + 2 = 35+15 sqrt5 (a DIFFERENT quantity from F_*)")
 
 print()
@@ -104,16 +114,16 @@ print("C3.6  consistency with the repository's thresholdFn instance")
 T=lambda k: (4+3*k)*(2+3*k)**2/(9*k)          # centre_thresholdFn_eq
 for k in (Fr(1,7),Fr(1,2),Fr(1),Fr(4)):
     ok(F(k)==Fr(9,2)*T(k), f"F(k) = (9/2) * thresholdFn(...)(k) at k={k}")
-ok(abs((Fr(9,2)*T(Fr(412022659,1000000000))).__float__()-66.54101966)<1e-6,
+approx(abs((Fr(9,2)*T(Fr(412022659,1000000000))).__float__()-66.54101966)<1e-6,
    "numeric agreement at kappa close to kappa_*")
 
 print()
 print("C3.7  scope controls")
 ok(ks!=S5(1), "kappa_* != 1: the two-mode optimum does NOT carry over (already a repo refutation)")
-ok(abs(ks.val()-1)>0.5, "and it is far from 1")
+approx(abs(ks.val()-1)>0.5, "and it is far from 1")
 twoMode=lambda k: 8*(1+k)**2/k
 ok(twoMode(Fr(1))==32, "the two-mode cost floor is 32 at kappa=1, a different model")
-ok(Fs.val()>32, "the three-node floor 33+15sqrt5 is strictly larger than the two-mode floor 32")
+approx(Fs.val()>32, "the three-node floor 33+15sqrt5 is strictly larger than the two-mode floor 32")
 
 print()
 print("SECTION 3: %d / %d checks passed" % (sum(CHECKS),len(CHECKS)))

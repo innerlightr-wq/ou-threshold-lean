@@ -24,8 +24,9 @@ no priority is claimed.** It says spectral feasibility imposes no restriction be
 on this family. It is not a physical law, and a larger feasible deficit near balance does not
 mean coupling is stronger there.
 
-**Ornstein–Uhlenbeck (§5–§7).** The geometric coordinates **cannot** predict the OU
-covariance response, and the obstruction is exact: at `r = 9`, `κ = 1`, holding the damping
+**Ornstein–Uhlenbeck (§5–§7).** The damping and noise spectra, even supplemented by the
+normalized rate-profile geometry, do not determine the OU covariance response. The
+obstruction is exact: at `r = 9`, `κ = 1`, holding the damping
 spectrum `{1,3}` and the noise spectrum `{1,81}` fixed and rotating only the noise
 orientation, the determinant ratio moves from `1/3` to `481/243`. The normalized
 rate-profile geometry is unchanged, and is in any case flat (`D̂ ≡ 0`). What *does* control
@@ -37,7 +38,9 @@ the response is the **alignment** `q = sin²(2θ)`, through
 ```
 
 with `B_n = 4r/(1+r)²`, `B_κ = 4κ/(1+κ)²`. The repository's existing threshold
-`r > 3 + 2√2` is exactly the slice `q = 1`, so this is a strict generalization. Separately,
+`r > 3 + 2√2` (with `r ≥ 1`) is exactly the slice `q = 1`, so this extends the restricted
+model to arbitrary noise orientation. The counterexample does not exclude an
+orientation-sensitive geometric construction. Separately,
 the three-node centre-noise onset acquires closed forms: the onset cubic factors, giving
 `κ_* = (√5−1)/3`, `F_* = 33 + 15√5` and `r_* = (√(37+15√5) + √(33+15√5))/2`.
 
@@ -110,9 +113,11 @@ spectral space is CAT(0). In `X`, `d(A,M) + d(M,B) = d(A,B)` and unique geodesic
 and substituting `d(A,P)² = L²a`, `d(B,P)² = L²b`, `d(A,B) = L` collapses the right-hand
 side to `L²(ba + ab − ab) = L²ab`. ∎
 
-The collapse is special to the Thales allocation: with `d(A,P)² = L²α`, `d(B,P)² = L²β` the
-bound is `L²ab` iff `bα + aβ = 2ab`, and imposing `α + β = 1` forces `α = a`, `β = b`
-uniquely, since `α(b−a) = 2ab − a = a(2b−1) = a(b−a)`.
+For an asymmetric partition, the collapse uniquely specifies the Thales allocation:
+with `d(A,P)² = L²α`, `d(B,P)² = L²β`, the comparison bound equals `L²ab` iff
+`bα + aβ = 2ab`. Imposing `α + β = 1` gives `α(b−a) = a(b−a)`, so `α = a`, `β = b`
+when `a ≠ b`. At balance `a = b = 1/2`, every allocation with `α + β = 1` gives the
+same comparison bound `L²/4`; uniqueness is not asserted there.
 
 **Corollary 2.4 (the region).** `0 ≤ D̂ ≤ U(B)` with
 `U(B) = 2√m/(1+√m)`, `m = min(a,b) = (1−√(1−B))/2`.
@@ -244,8 +249,30 @@ described; that objection is wrong, for this reason.)
 | `λ = λ₀` | `U(B)` | a **tree** metric for every `a`; a **star** metric only at `a = 1/2` |
 | `λ ∈ (λ₀, 1)` | interior | **neither** Euclidean nor a tree |
 
-(Checked by Schoenberg's criterion and the four-point condition; the three pairing sums are
-all equal for a star, the two largest equal for a tree.)
+*Proof of the classification.* Rescale to `L = 1` and assume `a ≤ b`, so
+`u = √a−a ≥ v = √b−b`. In a Hilbert embedding, `AM + MB = AB` forces
+`M = (1−a)A + aB`. The inner-product identity gives
+
+```
+    PM² = b PA² + a PB² − ab AB² = ab.
+```
+
+Thus only `h = √(ab)` can be Hilbert-embeddable, and `λ = 1` explicitly realizes it.
+The three pairing sums are
+
+```
+    T₁ = AB + MP = 1+h,
+    T₂ = AP + BM = √a+b = 1+u,
+    T₃ = BP + AM = √b+a = 1+v.
+```
+
+At `h = u` the two largest sums agree. An explicit tree realization is the base
+interval `AB = [0,1]`, with `M = a` and a twig of length `(√a+√b−1)/2` attached at
+`x = (1+√a−√b)/2`, ending at `P`. Here `x−a = (u−v)/2 ≥ 0`, and `PM = u`.
+For `h > u`, `T₁` is uniquely largest, violating the necessary four-point condition
+for a tree metric [Buneman 1974]. A star has all three sums equal, requiring `u = v`.
+Since `u−v = (√b−√a)(√a+√b−1)` and the second factor is positive, this occurs exactly
+at `a = b = 1/2`; there the star weights are `(a,b,0,u)`. Relabeling handles `a > b`. ∎
 
 ![The admissible region](figures/corridor.png)
 
@@ -255,15 +282,14 @@ all equal for a star, the two largest equal for a tree.)
 **Corollary 4.1.** There are spectral points on four parties whose wire pseudometric is
 neither Hilbert-embeddable nor a tree metric.
 
-That is worth isolating because the two previously known families of realizable wire metrics
-— Euclidean placements [T, Thm. 1.1] and star metrics (the singleton quantum functionals of
-[CVZ], over `ℂ`; over any field, `conv{χ_w}` by [VZ, Thm. 4.12]) — are respectively flat and
-maximally tree-like, so all previously exhibited non-flatness was *branching*. The interior
-of the corridor exhibits non-flatness that is neither.
+The interior supplies spectral four-point metrics that are neither Hilbert-embeddable
+nor tree metrics. This is a finite-metric distinction; it does not determine whether an
+ambient spectral extension branches or has a smooth-curvature interpretation. No claim
+about an exhaustive classification of previously known spectral metrics is made.
 
 ---
 
-## 5. The OU connection fails, and the obstruction is exact
+## 5. Spectrum-only prediction fails: the exact orientation obstruction
 
 Let `H Σ + Σ H = Q` with `H ≻ 0`, `Q ≻ 0`. In an eigenbasis of `H` with rates `α_i > 0` the
 solution is entrywise, `Σ_ij = Q_ij/(α_i + α_j)`, i.e. `Φ_H(X)_ij = c_ij X_ij` with
@@ -298,9 +324,13 @@ using `1/(1+2κ) − 1/(1+κ)² = κ²/[(1+2κ)(1+κ)²]`, and
 `R = 481/243 > 1` at `θ = π/4`. The damping spectrum `{1,3}`, the noise spectrum `{1,81}`
 and the normalized rate-profile geometry are identical in the two cases.
 
-**Precisely what this refutes.** Any claimed law of the form `R = f(spec H, spec Q)`, and a
-fortiori any law `R = f(B, D̂)` or `R = f(B)`, since `(B, D̂)` is a function of the rate
-profile alone and `D̂ ≡ 0` there. It does **not** refute a law that includes orientation.
+**Precisely what this refutes.** Any law of the form `R = f(spec H, spec Q)` on this
+general SPD-noise class fails. Consequently, any proposed predictor `R = f(B, D̂)` also
+fails if its coordinates are computed solely from those spectra and the normalized
+rate-profile geometry: these inputs do not change under the rotation above. A Thales
+configuration in the ambient rate-profile Hilbert space has `D̂ = 0`. This argument does
+not exclude orientation-sensitive coordinates, a different geometric construction, or
+every possible map from OU states to four-point spectral configurations.
 
 **Model class.** The noise orientation is free in the general SPD-noise setting. In the
 original graph-basis family `Q = diag(1, r²)` it is *fixed*: the two-node path Laplacian's
@@ -334,14 +364,19 @@ Hence an improving coupling exists iff `(1 − B_n) q > 2 B_n²`.
 
 **Boundary, equality, symmetry, scope.** The boundary is `(1−B_n)q = 2B_n²`, equivalently
 `q (r − 1/r)² = 32`; at equality `κ = 1` pays the minimal cost exactly and improvement fails,
-so the criterion is strict. Both `B_n` and `(r−1/r)²` are invariant under `r ↦ 1/r`, which is
-the reciprocal coupling symmetry; `r ≥ 1` is a WLOG normalization. Anisotropy and alignment
+so the criterion is strict. Both `B_n` and `(r−1/r)²` are invariant under `r ↦ 1/r`, the
+noise-ratio relabeling symmetry; `r ≥ 1` is a WLOG normalization. Separately,
+`B_κ = B_{1/κ}`, so the set of improving couplings is invariant under `κ ↦ 1/κ` at fixed
+`r,q`, although the determinant ratio itself need not have that symmetry. Anisotropy and alignment
 enter only through the product `(r−1/r)² q`, so they trade off exactly.
 
 **Relation to the existing development.** At `q = 1` Theorem 6.1 is
-`couplingCost κ < anisotropy r` and Theorem 6.2 is `r > 3 + 2√2` — i.e. the repository's
-`exists_improvement_iff_gt_threshold`. The generalization is strict: for `q < 32/(r−1/r)²`
-no coupling improves, however large `r` is. Formalized in `OUCorridor/Alignment.lean`, with
+`couplingCost κ < anisotropy r` and, under `r ≥ 1`, Theorem 6.2 is `r > 3 + 2√2` — i.e. the
+repository's `exists_improvement_iff_gt_threshold`. Without that normalization, the
+reciprocal branch `0 < r < 3−2√2` also improves. At fixed `r ≠ 1`, no coupling improves
+when `q(r−1/r)² ≤ 32`; `q = 0` never improves, while every fixed `q > 0` permits
+improvement for sufficiently large `r`. These statements extend the restricted `q = 1`
+model. The scalar identities and criteria are formalized in `OUCorridor/Alignment.lean`, with
 `ratioAligned_one_eq : ratioAligned κ r 1 = volume κ r / volume0 r` tying the two together.
 
 **An immediate operator corollary.** In dimension two, with
@@ -354,12 +389,14 @@ no coupling improves, however large `r` is. Formalized in `OUCorridor/Alignment.
 Both are two-line specializations (`det Φ_H(Q) − det Q = (1 − B₁₂)|Q₁₂|²` and the diagonal
 terms of `tr G_H` vanish), recorded for completeness. `det Φ_H(Q) ≥ det Q` itself is
 **Oppenheim's inequality** (1930), as `SOURCES.md` of the normalized-Lyapunov work already
-records. Note that `tr G_H(Q) > 0` while the rate-profile geometry is flat: `tr G_H` is an
+records. For noncommuting `H,Q`, `tr G_H(Q) > 0` while the rate-profile geometry is flat: `tr G_H` is an
 operator defect and is **not** the geometric `D̂`.
 
-**No bridge is claimed.** A map from admissible OU states to four-point spectral
-configurations would have to retain the orientation, which `(B, D̂)` discards by
-Corollary 5.2. No such map is given here, and none is asserted.
+**No predictive bridge is constructed.** A geometric description that predicts this
+response across arbitrary noise orientations must retain enough information to distinguish
+the examples in Corollary 5.2. The spectra and normalized rate-profile construction do
+not do so. An orientation-sensitive map to spectral configurations is neither constructed
+here nor excluded by this counterexample.
 
 ---
 
@@ -397,8 +434,11 @@ for `κ > 0`. Finally `r − 1/r = √F_*` gives `r_* = (√(F_* + 4) + √F_*)/
 
 `r_*` lies inside the repository's certified bracket `[8.278000767, 8.278100768]`, so this
 replaces a numerical root by an exact value without disturbing the existing certificate.
-Formalized in `OUCorridor/ThreeNodeCentre.lean`, including
-`centreCost_eq_thresholdFn`, which ties it to the existing `centre_thresholdFn_eq`.
+The factorization, `κ_*`, `F_*`, and global-minimum certificate are formalized in
+`OUCorridor/ThreeNodeCentre.lean`, including `centreCost_eq_thresholdFn`, which ties the
+cost to the existing `centre_thresholdFn_eq`. The expression for `r_*` and its narrow
+bracket are analytic/computational results, not Lean theorems; `centreCostStar_bounds`
+proves the coarser bound `66 < F_* < 67`.
 
 **Scope.** This sharpens one model-specific result. `κ_* ≠ 1`, so the two-mode optimum does
 not carry over — already a recorded refutation in `SCOPE.md`. The `√5` is an artefact of this

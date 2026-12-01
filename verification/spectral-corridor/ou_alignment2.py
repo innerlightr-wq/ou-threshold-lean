@@ -1,9 +1,11 @@
 """Section 2: the OU alignment theorem and the identifiability counterexample.
 
-Everything is exact rational arithmetic in the alignment variable q = sin^2(2 theta),
-which is the only way theta enters.  The Lyapunov solution is obtained TWICE: once by the
-entrywise eigenbasis formula Sigma_ij = Q_ij/(a_i+a_j), and once by an independent
+The covariance and balance checks use exact rational arithmetic in the alignment variable
+q = sin^2(2 theta), which is the only way theta enters.  The Lyapunov solution is obtained
+by the entrywise eigenbasis formula Sigma_ij = Q_ij/(a_i+a_j), and independently by
 Gaussian elimination on the 3-dimensional linear system for a symmetric 2x2 Sigma.
+The latter includes aligned, maximally misaligned and partially rotated noise matrices
+with the same eigenvalues.  Section C2.6 also contains floating-point threshold sanity checks.
 """
 from fractions import Fraction as Fr
 
@@ -43,16 +45,43 @@ for (k,r2,x) in [(Fr(1),Fr(81),Fr(41)),(Fr(1),Fr(81),Fr(81)),(Fr(3,10),Fr(4),Fr(
     R,Q12sq = ratio_exact(k,r2,x)
     q = 4*Q12sq/(r2-1)**2
     ok(R==ratio_formula(k,r2,q), f"R matches the closed form (k={k}, r^2={r2}, q={q})")
-    # independent elimination solve
+    # Commuting control only: this diagonal Q need not have eigenvalues {1, r2}.
+    # Its ratio is nevertheless 1/(a1*a2), independently of its positive diagonal.
     Q=[[x,Fr(0)],[Fr(0),1+r2-x]]
-    # need the actual off-diagonal: use Q12 only through its square, so verify the solve
-    # on the diagonal case Q12=0 (q=0) exactly, and the general identity above algebraically
     S=lyap_solve(Fr(1),1+2*k,Q); S0=lyap_solve(Fr(1),Fr(1),Q)
-    ok(det2(S)/det2(S0)==ratio_formula(k,r2,Fr(0)), f"independent elimination solve, q=0 (k={k},r^2={r2})")
+    ok(det2(S)/det2(S0)==ratio_formula(k,r2,Fr(0)), f"diagonal commuting control (k={k},Qdiag=({x},{1+r2-x}))")
     for i in range(2):
         for j in range(2):
             ok((Fr(1) if i==0 else 1+2*k)*S[i][j]+S[i][j]*(Fr(1) if j==0 else 1+2*k)==Q[i][j],
                f"H S + S H = Q verified entrywise ({i}{j}) (k={k},r^2={r2})")
+
+print()
+print("C2.1b  INDEPENDENT MATRIX SOLVES with fixed damping and noise spectra")
+# H=diag(1,3), and each actual SPD matrix Q has eigenvalues {1,81}.
+# The partial case is a rotation with cos(theta)=3/5, sin(theta)=4/5
+# (the off-diagonal sign is immaterial to q and the determinant ratio).
+matrix_cases = [
+    ("aligned", [[Fr(1),Fr(0)],[Fr(0),Fr(81)]], Fr(0), Fr(1,3)),
+    ("maximally misaligned", [[Fr(41),Fr(40)],[Fr(40),Fr(41)]], Fr(1), Fr(481,243)),
+    ("partial rational rotation", [[Fr(261,5),Fr(192,5)],[Fr(192,5),Fr(149,5)]],
+     Fr(576,625), Fr(1249,675)),
+]
+for label,Q,expected_q,expected_ratio in matrix_cases:
+    ok(Q[0][1]==Q[1][0] and Q[0][0]>0 and det2(Q)==Fr(81)
+       and Q[0][0]+Q[1][1]==Fr(82),
+       f"{label}: Q is SPD with trace 82 and determinant 81, hence spectrum {{1,81}}")
+    S=lyap_solve(Fr(1),Fr(3),Q)
+    S0=lyap_solve(Fr(1),Fr(1),Q)
+    for rates,cov,name in [((Fr(1),Fr(3)),S,"H"),((Fr(1),Fr(1)),S0,"H0")]:
+        ok(all(rates[i]*cov[i][j]+cov[i][j]*rates[j]==Q[i][j]
+               for i in range(2) for j in range(2)),
+           f"{label}: independent solve has zero Lyapunov residual for {name}")
+    q=4*Q[0][1]**2/Fr(80)**2
+    ok(q==expected_q, f"{label}: the actual off-diagonal gives q={expected_q}")
+    matrix_ratio=det2(S)/det2(S0)
+    ok(matrix_ratio==expected_ratio, f"{label}: matrix determinant ratio is exactly {expected_ratio}")
+    ok(matrix_ratio==ratio_formula(Fr(1),Fr(81),q),
+       f"{label}: independent matrix ratio agrees with the alignment formula")
 
 print()
 print("C2.2  THE IDENTIFIABILITY COUNTEREXAMPLE, exactly")
@@ -112,9 +141,9 @@ print("C2.6  the repository's threshold is the q=1 slice")
 # r^2 - 6r + 1 = 0 at r = 3+2sqrt2, and then (r-1/r)^2 = 32 exactly.
 import math
 thr=3+2*math.sqrt(2)
-ok(abs((thr-1/thr)**2-32)<1e-12, "at r = 3+2 sqrt2 the anisotropy is exactly 32")
+ok(abs((thr-1/thr)**2-32)<1e-12, "APPROX: at r = 3+2 sqrt2 the anisotropy agrees with 32 within tolerance")
 ok(abs((1-4*thr/(1+thr)**2)*1 - 2*(4*thr/(1+thr)**2)**2)<1e-12,
-   "and the q=1 existence boundary (1-B_n) = 2 B_n^2 holds there")
+   "APPROX: the q=1 existence boundary (1-B_n) = 2 B_n^2 holds there within tolerance")
 for rr in [Fr(5),Fr(6),Fr(9)]:
     r2=rr*rr
     ok(((rr-1/rr)**2>32) == ((1-Bn(r2,rr))*1 > 2*Bn(r2,rr)**2),

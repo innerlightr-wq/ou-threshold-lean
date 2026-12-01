@@ -32,8 +32,9 @@ interpolated point).
 arXiv:2611.34664**v1** [cs.CC], 25 November 2026 (internal dateline 2 November 2026).
 Used: §2.6 Proposition 2.15 (extension of spectral points, = Strassen [Str88, Prop. 3.3]);
 §4 (standing convention that `Δ_F` is the **full** asymptotic spectrum and
-`Δ_F(b_1,…,b_r) = {(g(b_1),…,g(b_r)) : g ∈ Δ_F}`); §4.2 Theorem 2.10(iv) (the interpolant
-agrees with the weighted geometric mean **only on** `A = {⟨m⟩ ⊗ b^u}`); Definition 4.11
+`Δ_F(b_1,…,b_r) = {(g(b_1),…,g(b_r)) : g ∈ Δ_F}`); Theorem 2.10(iv) in §2.4, applied in
+§4.5 with the family from §4.2 (the interpolant agrees with the weighted geometric mean
+on `A = {⟨m⟩ ⊗ b^u}`; no such formula on all tensors is asserted); Definition 4.11
 (graph tensors; `b_e` is the binary wire on edge `e`; `χ_w` the indicator of edges containing
 `w`; `log R_w(b_e) = χ_w(e)`); **Theorem 4.12**, verbatim: *"Let `F` be a field, let `k ≥ 2`,
 and let `H` be a graph with vertex set `[k]` and edge set `E`. Then `log Δ_F((b_e)_{e∈E})` is
@@ -68,10 +69,10 @@ computation is not presented as new.
 |---|---|---|
 | Solution of `HΣ+ΣH=Q` as a Schur multiplier by the Löwner/Cauchy kernel `1/(α_i+α_j)` | Bhatia, *Matrix Analysis* (GTM 169) Ch. VII | §5, Theorem 5.1 |
 | `det(A∘B) ≥ det B ∏A_ii` (**Oppenheim 1930**) | already recorded in `docs/normalized-lyapunov/SOURCES.md` | §6, as the classical fact behind `det Φ_H(Q) ≥ det Q` |
-| Schoenberg's criterion for isometric Hilbert embedding | Schoenberg 1935 | §4, classification |
-| The four-point condition for tree metrics | Buneman 1974 | §4, classification |
+| Hilbert inner-product identity for a point on a segment | direct expansion of the squared norm | §4, analytic classification; no numerical Gram test is needed |
+| The four-point condition for tree metrics | P. Buneman, *A note on the metric properties of trees*, Journal of Combinatorial Theory, Series B **17**(1) (1974), 48–50, DOI [10.1016/0095-8956(74)90047-1](https://doi.org/10.1016/0095-8956(74)90047-1); [author-hosted paper](https://homepages.inf.ed.ac.uk/opb/homepagefiles/phylogeny-scans/metricproperties.pdf) | §4, classification |
 | Stewart's theorem (cevian length) | classical | Lemma 3.1 |
-| Flat triangle lemma / CAT(0) comparison | Bridson–Haefliger, II.1 and II.2.9 | §2 |
+| Flat triangle lemma / CAT(0) comparison | M. R. Bridson and A. Haefliger, *Metric Spaces of Non-Positive Curvature*, Grundlehren **319**, Springer (1999), II.1 and II.2.9, DOI [10.1007/978-3-662-12494-9](https://doi.org/10.1007/978-3-662-12494-9) | §2 |
 
 ## Already in this repository (reused, not re-derived)
 

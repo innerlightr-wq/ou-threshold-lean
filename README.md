@@ -638,14 +638,16 @@ CAT(0) comparison; attainment is an interpolation realized by log-star-convexity
 tensors (Vrana–Zuiddam, arXiv:2611.34664v1, Thm. 4.12). This is an **assembly of existing
 machinery**, not a priority claim, and it is **not** an OU law.
 
-**Ornstein–Uhlenbeck.** The geometric coordinates cannot predict the OU response, and the
-obstruction is exact: at `r = 9`, `κ = 1`, holding the damping spectrum `{1,3}` and the noise
+**Ornstein–Uhlenbeck.** The damping and noise spectra, even supplemented by the normalized
+rate-profile geometry, do not determine the OU response. The obstruction is exact:
+at `r = 9`, `κ = 1`, holding the damping spectrum `{1,3}` and the noise
 spectrum `{1,81}` fixed and rotating only the noise orientation, the covariance determinant
 ratio moves from `1/3` to `481/243`. What does control it is the alignment
 `q = sin²(2θ)`: improvement at coupling `κ` is `B_κ(1−B_n)q > 2B_n²`, and improvement at some
 coupling is `(1−B_n)q > 2B_n²`, with `B_n = 4r/(1+r)²`, `B_κ = 4κ/(1+κ)²`. **The repository's
-`r > 3+2√2` is exactly the slice `q = 1`**, so this is a strict generalization
-(`OUCorridor/Alignment.lean`). Separately, the three-node centre-noise onset cubic factors,
+`r > 3+2√2` (under `r≥1`) is exactly the slice `q = 1`**, so this extends the restricted
+noise model (`OUCorridor/Alignment.lean`). This counterexample does not rule out a
+different, orientation-sensitive geometric construction. Separately, the three-node centre-noise onset cubic factors,
 `27κ³+36κ²−8 = (3κ+2)(9κ²+6κ−4)`, giving the closed forms `κ_* = (√5−1)/3`,
 `F_* = 33+15√5` and `r_* = (√(37+15√5)+√(33+15√5))/2` with an exact global-minimum
 certificate (`OUCorridor/ThreeNodeCentre.lean`), in place of the numerical root recorded in
@@ -655,7 +657,10 @@ No physical coupling law, EFE connection, smooth curvature or golden-ratio mecha
 claimed; see `docs/spectral-corridor/CLAIMS.md` for the full ledger and
 `docs/spectral-corridor/SOURCES.md` for attribution.
 
-Reproduce with `bash verification/spectral-corridor/run_all.sh` (716 exact checks).
+Reproduce with `bash verification/spectral-corridor/run_all.sh` (734 checks:
+710 exact and 24 explicitly labeled approximate sanity checks). The endpoint/interior
+classification is proved analytically in the note. The independent matrix solves include
+aligned, maximally misaligned, and partially rotated noise at the same two spectra.
 
 
 ## Scope of the Formalization

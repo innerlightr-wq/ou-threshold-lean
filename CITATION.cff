@@ -10,6 +10,7 @@ abstract: >-
   for the three-node centre-noise onset. Includes a geometry-only note on an exact corridor
   for Thales configurations in tensor spectral geometry.
 type: software
+version: "1.3.0"
 authors:
   - family-names: "De Jesús"
     given-names: "Elias"

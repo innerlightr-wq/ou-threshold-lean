@@ -146,7 +146,7 @@ theorem centreCost_eq_thresholdFn {κ : ℝ} (hκ : κ ≠ 0) :
   field_simp
   ring
 
-/-- Numeric sanity: the closed form lands inside the repository's certified bracket. -/
+/-- Coarse exact bounds on the minimum cost: `66 < F_* < 67`. -/
 theorem centreCostStar_bounds : 66 < centreCostStar ∧ centreCostStar < 67 := by
   unfold centreCostStar
   constructor
