@@ -247,6 +247,11 @@ described; that objection is wrong, for this reason.)
 (Checked by Schoenberg's criterion and the four-point condition; the three pairing sums are
 all equal for a star, the two largest equal for a tree.)
 
+![The admissible region](figures/corridor.png)
+
+*The admissible region `0 ≤ D̂ ≤ U(B)` of Corollary 2.4, every point of which is attained
+(Theorem 3.4). Source: `figures/corridor.tex`, compiled with `pdflatex`.*
+
 **Corollary 4.1.** There are spectral points on four parties whose wire pseudometric is
 neither Hilbert-embeddable nor a tree metric.
 

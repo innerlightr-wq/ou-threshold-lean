@@ -20,3 +20,10 @@ Conventions, following `verification/normalized-lyapunov/README.md`:
   actually asserted.
 * A Gram-matrix check classifies **Hilbert** realizability. It cannot certify tensor
   spectral realizability; that is supplied by the cited theorems, not by these scripts.
+
+## Figure
+
+`docs/spectral-corridor/figures/corridor.tex` is a standalone `pgfplots` source for the
+admissible region; compile with `pdflatex corridor.tex`. The committed `corridor.pdf` and
+`corridor.png` were produced that way. The figure *illustrates* Corollary 2.4 and
+Theorem 3.4; it proves nothing.
