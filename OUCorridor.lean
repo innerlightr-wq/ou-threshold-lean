@@ -8,3 +8,5 @@ import OUCorridor.ComponentCount
 import OUCorridor.Covariance
 import OUCorridor.ResidualThreshold
 import OUCorridor.CrossThreshold
+import OUCorridor.Alignment
+import OUCorridor.ThreeNodeCentre
